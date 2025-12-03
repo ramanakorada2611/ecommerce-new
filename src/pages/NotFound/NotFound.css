@@ -1,0 +1,7 @@
+.page-not-found{
+    display: flex;
+    justify-content: center;
+    height: 90vh;
+    color: red;
+    align-items: center;
+}
