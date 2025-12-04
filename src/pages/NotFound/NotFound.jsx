@@ -1,14 +1,13 @@
 import { Link } from 'react-router'
 import './NotFound.css'
-export function NotFound(){
+import { Header } from '../../components/Header'
+export function NotFound({cart}){
     return (
+       <>
+       <Header cart={cart}/>
         <div className="page-not-found">
-          <h1 >Page Not Found ⛔</h1>
-          <div>
-            <Link to="/">
-            <button >Go Back ⬅</button>
-          </Link>
-          </div>
+          <h1 style={{color:"rgb(8, 79, 45)"}}>Page not found</h1>
         </div>
+       </>
     )
 }
