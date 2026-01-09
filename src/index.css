@@ -26,7 +26,8 @@ input, select, button {
 
 .button-primary {
   color: rgb(255, 255, 255);
-  background-color: rgb(25, 135, 84);
+  /* background-color: rgb(25, 135, 84); */
+  background-color:rgb(49, 123, 189);
   border: 1px solid transparent;
   border-radius: 5px;
   cursor: pointer;
@@ -34,12 +35,13 @@ input, select, button {
 }
 
 .button-primary:hover {
-  background-color: rgba(25, 135, 84, 0.75);
+  /* background-color: rgba(25, 135, 84, 0.75); */
+  background-color: rgba(49, 123, 189, 0.75);
   border: 1px solid transparent;
 }
 
 .button-primary:active {
-  background: rgba(25, 135, 84, 0.5);
+  background: rgba(49, 123, 189, 0.5);
   border-color: transparent;
   box-shadow: none;
 }
@@ -101,5 +103,5 @@ select {
 
 select:focus,
 input:focus {
-  outline: 2px solid rgb(25, 135, 84);
+  outline: 2px solid rgb(49, 123, 189);
 }
