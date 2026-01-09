@@ -3,20 +3,29 @@ import './HomePage.css'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { ProductsGrid } from './ProductsGrid'
-export function HomePage({cart}) {
+import {useSearchParams}  from "react-router"
+export function HomePage({cart,loadCart}) {
+
+     //search 
+    const [searchParams] = useSearchParams()
+    const search = searchParams.get('search')
+    // console.log(search)
+   
     const [products,setProducts] = useState([])
     // const [cart,setCart] = useState([]) //lift up state so all component can access cart items into app.js
     useEffect(()=>{
-        axios.get('/api/products').then((response)=>{
-        //   console.log(response.data)
+        const homeData = async()=>{
+           const urlPath =  search ?  `/api/products?search=${search}` : '/api/products' ;
+           const response =  await  axios.get(urlPath)
            setProducts(response.data)
-        })
-
+           }
+        
+           homeData()
         // axios.get('/api/cart-items').then((response)=>{
         //     // console.log(response.data)
         //     setCart(response.data)
         // })
-    },[])
+    },[search])
     //    fetch('http://localhost:3000/api/products').then((response)=>{
     //      return response.json()
     //    }).then((data)=>{
@@ -24,7 +33,8 @@ export function HomePage({cart}) {
     //    })
 
 
-  
+   
+
     return (
         <>
          <title>Ecommerce Project</title>
@@ -32,7 +42,7 @@ export function HomePage({cart}) {
          <Header cart = {cart}/>
 
             <div className="home-page">
-                <ProductsGrid products={products}/>
+                <ProductsGrid products={products} loadCart={loadCart}/>
             </div>
         </>
     )
